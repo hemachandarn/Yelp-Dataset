@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T07:53:52.873245Z",
+  "_captured_run_id": "r_e09619debbcb4884916fca0bc1407372",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "Table YELP.LOGIT created, with 60 rows and 13 columns.",
+    "PROC LOGISTIC is modeling the probability that is_open=1.",
+    "Convergence criterion (GCONV=1E-8) satisfied."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

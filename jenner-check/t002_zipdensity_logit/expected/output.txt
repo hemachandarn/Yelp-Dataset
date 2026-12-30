@@ -1,0 +1,79 @@
+                                                   The Jenner System            07:53 Wednesday, December 30, 2026     1
+
+                                                   Model Information             
+
+                                      Data Set                   YELP.LOGIT      
+                                      Response Variable          is_open         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     60
+                                           Number of Observations Used     60
+
+
+                                                   Response Profile      
+
+                                              Ordered               Total
+                                                Value  is_open  Frequency
+
+                                                    1        0         34
+                                                    2        1         26
+
+                                           Probability modeled is is_open=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           84.108      80.608
+                                            SC            86.202      86.891
+                                            -2 Log L      82.108      74.608
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      7.5003      2      0.0235
+                                    Score                 7.2297      2      0.0269
+                                    Wald                  6.6765      2      0.0355
+
+
+                                       Analysis of Maximum Likelihood Estimates            
+
+                                                           Standard        Wald            
+                            Parameter        DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                            ------------  -----  --------  --------  ----------  ----------
+                            Intercept         1   -1.3175    0.8127      2.6280      0.1050
+                            stars             1    0.5821    0.2349      6.1424      0.0132
+                            review_count      1  -0.00477   0.00541      0.7770      0.3781
+                            bus_count         0         0         .           .           .
+
+
+                                                 Odds Ratio Estimates           
+
+                                                        Point      95% Wald
+                                       Effect        Estimate  Confidence Limits
+                                       ------------  --------  --------  -------
+                                       stars            1.790     1.129    2.836
+                                       review_count     0.995     0.985    1.006
+                                       bus_count        1.000     1.000    1.000
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   70.0  Somers' D  0.400
+                             Percent Discordant   30.0  Gamma      0.400
+                             Percent Tied          0.0  Tau-a      0.200
+                             Pairs                 884  c          0.700
+

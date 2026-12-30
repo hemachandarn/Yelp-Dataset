@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_zipdensity_logit",
+  "source_file": "YelpDataset.sas",
+  "source_blob_sha": "586d9fb7d5cab27bd5d43373ca8a2da724027d49",
+  "source_commit": "c205ba84369faf181faa74bf5b7ef35970770852",
+  "notes": "ZIPDENSITY/LOGIT PROC SQL joins, PROC LOGISTIC is_open model and the stars SGPLOT histogram from YelpDataset.sas, on a 60-row generated stand-in for YELP.business4."
+}

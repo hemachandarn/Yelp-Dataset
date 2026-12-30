@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T07:53:52.872748Z",
+  "_captured_run_id": "r_c8a6d1a2b70a48d5a55334ab4a68a6cc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set YELP.BUSINESS4 has 8 observations and 10 variables.",
+    "The data set YELP.BUSINESS3 has 9 observations and 10 variables.",
+    "PROCEDURE FREQ used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
