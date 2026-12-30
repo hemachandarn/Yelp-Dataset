@@ -1,0 +1,106 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          LIBNAME yelp '.';
+NOTE: Libref YELP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e09619debbcb4884916fca0bc1407372
+5
+6          /* mock stand-in for YELP.business4, the restaurant subset built from yelp_business.csv */
+7          DATA YELP.business4;
+8          	length business_id $6 name $12 city $10 state $3 postal_code $6 categories $40;
+9          	do i = 1 to 60;
+10         		business_id = cats('b', put(i, z3.));
+11         		name = cats('Rest', i);
+12         		city = 'Phoenix'; state = 'AZ';
+13         		postal_code = cats('85', put(mod(i, 5) + 1, z3.));
+14         		latitude = 33.4 + mod(i, 7) / 100;
+15         		longitude = -112.0 - mod(i, 11) / 100;
+16         		stars = 1 + mod(i * 3, 9) / 2;
+17         		review_count = 5 + mod(i * 37, 180);
+18         		is_open = (mod(i * 7, 10) < 3 + (stars >= 3) * 4);
+19         		categories = 'Restaurants;American';
+20         		categorycount = 2;
+21         		output;
+22         	end;
+23         	drop i;
+24         RUN;
+
+NOTE: The data set YELP.BUSINESS4 has 60 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         PROC SQL;
+27         CREATE TABLE YELP.ZIPDENSITY
+28         AS
+29         SELECT BUSINESS4.postal_code, COUNT(BUSINESS4.business_id)
+30         AS bus_count
+31         FROM YELP.BUSINESS4 BUSINESS4
+32         GROUP BY BUSINESS4.postal_code
+33         ORDER BY bus_count DESC;
+NOTE: Table YELP.ZIPDENSITY created, with 5 rows and 2 columns.
+34         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+35
+36         PROC SQL;
+37         CREATE TABLE YELP.LOGIT
+38         AS
+39         SELECT BUSINESS4.business_id, BUSINESS4.name, BUSINESS4.city, BUSINESS4.state, BUSINESS4.postal_code, BUSINESS4.latitude, BUSINESS4.longitude, BUSINESS4.stars, BUSINESS4.review_count, BUSINESS4.is_open, BUSINESS4.categories, BUSINESS4.categorycount, ZIPDENSITY.bus_count
+40         FROM YELP.BUSINESS4 BUSINESS4
+41         LEFT JOIN YELP.ZIPDENSITY ZIPDENSITY
+42         ON
+43            ( BUSINESS4.postal_code = ZIPDENSITY.postal_code ) ;
+NOTE: Table YELP.LOGIT created, with 60 rows and 13 columns.
+44         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+45
+46         ods noproctitle;
+47         ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+48
+49         proc logistic data=YELP.LOGIT;
+50         	model is_open(event='1')=stars review_count bus_count / link=logit
+51         		technique=fisher;
+52         run;
+NOTE: PROC LOGISTIC is modeling the probability that is_open=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 60 observations read from the data set YELP.LOGIT.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+55
+56         proc sgplot data=YELP.BUSINESS4;
+57         	histogram stars / scale=count nbins=10;
+58         	density stars;
+59         	yaxis grid;
+60         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+61
+62         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).

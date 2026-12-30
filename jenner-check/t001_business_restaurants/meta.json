@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_business_restaurants",
+  "source_file": "YelpDataset.sas",
+  "source_blob_sha": "586d9fb7d5cab27bd5d43373ca8a2da724027d49",
+  "source_commit": "c205ba84369faf181faa74bf5b7ef35970770852",
+  "notes": "Business cleanup, state/category FREQ, countw/scan categories and restaurant subset from YelpDataset.sas, run on a 12-row inline sample standing in for the PROC IMPORT of yelp_business.csv; PROC CONTENTS/FREQ on the non-existent business2 table omitted."
+}
